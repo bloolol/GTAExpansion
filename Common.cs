@@ -1665,6 +1665,8 @@ namespace GTAExpansion
                     var ped = Game.Player.Character;
                     if (ped == null || !ped.Exists() || ped.IsAlive) return;
 
+                Vest.ClearArmor(ped);
+
                     // Remove current or previous inventory bag
                     if (InventoryBag.cur_bag != null && InventoryBag.cur_bag.Exists() && InventoryBag.cur_bag.IsAttached())
                     {

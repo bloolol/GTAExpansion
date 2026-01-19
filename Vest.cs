@@ -709,8 +709,8 @@ namespace GTAExpansion
 
                     // _armorSet = true;  testing
                 }
-            }
-            else
+            }            
+            else if (armortakenoff)
             {
 
                 int playerId = Helpers.GetPlayerID();
@@ -738,13 +738,40 @@ namespace GTAExpansion
 
 
             }
+            
         }
 
 
 
 
 
+        public static void ClearArmor(Ped player)
+        {
 
+            int playerId = Helpers.GetPlayerID();
+            int compId = Helpers.CharacterClothes[playerId, 0];
+            int drawable2 = Helpers.CharacterClothes[playerId, 2];
+            int texture = 0;
+
+            int currentDrawable = Function.Call<int>(Hash.GET_PED_DRAWABLE_VARIATION, player, compId);
+            int currentTexture = Function.Call<int>(Hash.GET_PED_TEXTURE_VARIATION, player, compId);
+
+            if ((currentDrawable != drawable2 || currentTexture != texture))
+            {
+
+                Function.Call(Hash.SET_PED_COMPONENT_VARIATION,
+                    player,
+                    compId,
+                    drawable2,
+                    texture,
+                    0);
+
+                // _armorSet = false;
+
+                // testing
+            }
+
+        }
 
         public static void ArmorProperties()
         {

@@ -177,15 +177,23 @@ namespace GTAExpansion
             else
             {
 
-                if (count > 1 && count < 5)
+                if (Player.Armor == 0)
                 {
-                    DropWeapon3(); // Auto-drop if more than one weapon
+                    if (count > 1 && count < 5)
+                    {
+                        DropWeapon3(); // Auto-drop if more than one weapon
+                    }
+                    else if (count >= 5)
+                    {
+                        Player.Weapons.RemoveAll(); // Remove all weapons if 5 or more
+                    }
                 }
-                else if (count >= 5)
+                else
                 {
-                    Player.Weapons.RemoveAll(); // Remove all weapons if 5 or more
-                }
+                    if (SmallWeapon > 1 && SmallWeapon < 5 && Player.Weapons.Current != WeaponHash.Unarmed)
+                        DropSmallWeapon();
 
+                }
 
             }
         }
@@ -291,22 +299,68 @@ namespace GTAExpansion
             }
             else
             {
-                if (hasBigWeapon)
+                if (ped.Armor == 0)
                 {
-                    bool ControlNotPressed = !Game.IsControlJustPressed(GTA.Control.Context);
-                    if (ControlNotPressed)
-                        Script.Wait(50);
+                    if (hasBigWeapon)
+                    {
+                        bool ControlNotPressed = !Game.IsControlJustPressed(GTA.Control.Context);
+                        if (ControlNotPressed)
+                            Script.Wait(50);
 
-                    if (isUnarmed && !isEnteringVehicle)
-                        ToggleCarryModeOn();
-                    else
+                        if (isUnarmed && !isEnteringVehicle)
+                            ToggleCarryModeOn();
+                        else
+                            ToggleCarryModeOff();
+                    }
+                    else if (isCarryingWeaponAsProp)
+                    {
                         ToggleCarryModeOff();
+                    }
                 }
-                else if (isCarryingWeaponAsProp)
+                else
                 {
-                    ToggleCarryModeOff();
-                }
 
+                    if (hasBigWeapon)
+                    {
+
+                        bool ControlNotPressed = !Game.IsControlJustPressed(GTA.Control.Context);
+                        if (ControlNotPressed)
+                            Script.Wait(50);
+
+                        if ((isUnarmed && !isEnteringVehicle) || (current == WeaponGroup.Pistol && !isEnteringVehicle))
+                            if (!has2Primaries)
+                                ToggleCarryModeOn2();
+                            else
+                                ToggleCarryModeOn4();
+
+                        if (!isUnarmed && isEnteringVehicle)
+                            ToggleCarryModeOff2();
+                        if (isCarryingWeaponAsProp && (current != WeaponGroup.Unarmed || current != WeaponGroup.Pistol) && (current == WeaponGroup.AssaultRifle || current == WeaponGroup.Shotgun || current == WeaponGroup.MG || current == WeaponGroup.SMG || current == WeaponGroup.Sniper || current == WeaponGroup.Heavy))
+                        {
+                            if (!has2Primaries)
+                                ToggleCarryModeOff2();
+                            else
+                                ToggleCarryModeOff4();
+                        }
+                    }
+                    else if (isCarryingWeaponAsProp && (current != WeaponGroup.Unarmed || current != WeaponGroup.Pistol))
+                    {
+                        ToggleCarryModeOff2();
+                    }
+
+
+                    if (ped.Armor == 0)
+                    {
+                        if (isCarryingWeaponAsProp && weapononvest)
+                        {
+                            ToggleCarryModeOff2();
+                            ToggleCarryModeOn2();
+
+                        }
+
+
+                    }
+                }
             }
         }
 
@@ -979,7 +1033,7 @@ namespace GTAExpansion
             Ped Player = Game.Player.Character;
 
                 if (!Player.IsOnFoot || Game.IsControlPressed(GTA.Control.Sprint) ||
-                (AllWeaponsCount(Player) > 0 && Player.Weapons.Current == WeaponHash.Unarmed && !WeaponHolster.hasHolster))
+                (AllWeaponsCount(Player) > 0 && Player.Weapons.Current == WeaponHash.Unarmed && !WeaponHolster.hasHolster && Player.Armor == 0))
                     return;
                 isPickupInProgress = true;
                 Entity closestDroppedWeapon = this.GetClosestDroppedWeapon(Player.Position, 3f);

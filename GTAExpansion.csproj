@@ -32,7 +32,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="HTools">
-      <HintPath>G:\SteamLibrary\steamapps\common\Grand Theft Auto V\scripts\HTools.dll</HintPath>
+      <HintPath>D:\SteamLibrary\steamapps\common\Grand Theft Auto V\scripts\HTools.dll</HintPath>
     </Reference>
     <Reference Include="NativeUI">
       <HintPath>D:\SteamLibrary\steamapps\common\Grand Theft Auto V\scripts\NativeUI.dll</HintPath>
