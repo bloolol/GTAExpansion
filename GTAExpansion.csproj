@@ -32,16 +32,13 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="HTools">
-      <HintPath>D:\SteamLibrary\steamapps\common\Grand Theft Auto V\scripts\HTools.dll</HintPath>
+      <HintPath>G:\SteamLibrary\steamapps\common\Grand Theft Auto V\scripts\HTools.dll</HintPath>
     </Reference>
     <Reference Include="NativeUI">
       <HintPath>D:\SteamLibrary\steamapps\common\Grand Theft Auto V\scripts\NativeUI.dll</HintPath>
     </Reference>
     <Reference Include="NAudio">
       <HintPath>G:\SteamLibrary\steamapps\common\Grand Theft Auto V\scripts\NAudio.dll</HintPath>
-    </Reference>
-    <Reference Include="Peeking">
-      <HintPath>D:\SteamLibrary\steamapps\common\Grand Theft Auto V\scripts\Peeking.dll</HintPath>
     </Reference>
     <Reference Include="ScriptHookVDotNet3">
       <HintPath>G:\SteamLibrary\steamapps\common\Grand Theft Auto V\ScriptHookVDotNet3.dll</HintPath>
@@ -56,10 +53,18 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
+    <Reference Include="WeedShop">
+      <HintPath>D:\SteamLibrary\steamapps\common\Grand Theft Auto V\scripts\WeedShop.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Ambience.cs" />
+    <Compile Include="AmmoCapacity.cs" />
+    <Compile Include="AssetLoader.cs" />
+    <Compile Include="Binoculars.cs" />
+    <Compile Include="Blips.cs" />
     <Compile Include="Common.cs" />
-    <Compile Include="Crouch.cs" />
+    <Compile Include="enginestallfix.cs" />
     <Compile Include="ExpansionEnums.cs" />
     <Compile Include="ExtendedMagazine.cs" />
     <Compile Include="FastWardrobe.cs" />
@@ -68,17 +73,28 @@
     <Compile Include="Grip.cs" />
     <Compile Include="GTAExpansion.cs" />
     <Compile Include="Helmet.cs" />
+    <Compile Include="Helpers.cs" />
     <Compile Include="HungerSystem.cs" />
     <Compile Include="InventoryBag.cs" />
     <Compile Include="CigsAndPills.cs" />
     <Compile Include="AimingStyle.cs" />
     <Compile Include="LaserSight.cs" />
     <Compile Include="OnFootRadio.cs" />
+    <Compile Include="PedInteraction.cs" />
+    <Compile Include="PedReactions.cs" />
+    <Compile Include="Peeking.cs" />
+    <Compile Include="PlayerActions.cs" />
+    <Compile Include="PlayerReactions.cs" />
+    <Compile Include="Recoil.cs" />
     <Compile Include="Scope.cs" />
+    <Compile Include="SelectiveFire.cs" />
     <Compile Include="ShoulderCameraSwitch.cs" />
     <Compile Include="Silencer.cs" />
+    <Compile Include="Sitting.cs" />
+    <Compile Include="SlowMotion.cs" />
     <Compile Include="Vest.cs" />
     <Compile Include="Wallet.cs" />
+    <Compile Include="WeaponFunctions.cs" />
     <Compile Include="WeaponHolster.cs" />
     <Compile Include="WeaponJamming.cs" />
     <Compile Include="WeaponSwing.cs" />

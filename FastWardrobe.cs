@@ -1,6 +1,11 @@
 ﻿using GTA;
 using GTA.Native;
 using GTA.UI;
+using NativeUI;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Reflection;
+using System.Xml.Linq;
 
 
 namespace GTAExpansion
@@ -13,6 +18,550 @@ namespace GTAExpansion
         public static int glasses_toggle_btn = ScriptSettings.Load("scripts\\Expansion\\Expansion.ini").GetValue<int>("OUTFIT_COMPONENTS_SETTINGS", "GLASSES_TOGGLE_BTN", 249);
         public static int hat_toggle_btn = ScriptSettings.Load("scripts\\Expansion\\Expansion.ini").GetValue<int>("OUTFIT_COMPONENTS_SETTINGS", "HAT_TOGGLE_BTN", 45);
         public static int maskTimeCounter = 0;
+        public static bool areglovesbought = false;
+        public static int GlovePrice = ScriptSettings.Load("scripts\\Expansion\\Expansion.ini").GetValue<int>("PRICES", "GLOVE_PRICE", 5);
+        public static bool glove_module_active = ScriptSettings.Load("scripts\\Expansion\\Expansion.ini").GetValue<bool>("GLOVE_SETTINGS", "GLOVE_MODULE_ACTIVE", true);
+        public static int gloveCount = 0;
+        public static int glovesCountMax = 3;
+
+        public static MenuPool modMenuPool;
+        public static UIMenu mainMenu;
+        public static List<object> mainMenuListString = new List<object>();
+        public static Color btnColor1 = Color.Transparent;
+        public static Color btnColor2 = Color.GhostWhite;
+        public static Color btnTextColor1 = Color.White;
+        public static Color btnTextColor2 = Color.Black;
+        public static bool inMenu = false;
+
+        public static MenuPool modMenuPool2;
+        public static UIMenu mainMenu2;
+        public static List<object> mainMenu2ListString = new List<object>();
+        public static bool inHatMenu = false;
+        public static bool headwear_module_active = ScriptSettings.Load("scripts\\Expansion\\Expansion.ini").GetValue<bool>("HEADWEAR_SETTINGS", "HEADWEAR_MODULE_ACTIVE", true);
+
+        public static void Menu(Ped Player)
+        {
+
+            if (FastWardrobe.inMenu)
+            {
+                Function.Call(Hash.CAN_PHONE_BE_SEEN_ON_SCREEN, (InputArgument)false);
+                Common.camTimer = 0;
+                if (Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, (InputArgument)0, (InputArgument)177) || Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, (InputArgument)0, (InputArgument)202) || Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, (InputArgument)0, (InputArgument)25))
+                {
+                    Common.followCamera = false;
+                    Player.Task.ClearAll();
+                    FastWardrobe.inMenu = false;
+                    FastWardrobe.mainMenuListString.Clear();
+                    FastWardrobe.mainMenu.Visible = false;
+                    FastWardrobe.modMenuPool.CloseAllMenus();
+                    FastWardrobe.mainMenu.Clear();
+                    FastWardrobe.mainMenu = (UIMenu)null;
+                    FastWardrobe.modMenuPool = (MenuPool)null;
+                }
+                int num45 = Common.followCamera ? 1 : 0;
+                if (FastWardrobe.modMenuPool != null)
+                {
+                    FastWardrobe.modMenuPool.ProcessMenus();
+                    FastWardrobe.modMenuPool.ProcessMouse();
+                    FastWardrobe.modMenuPool.MouseEdgeEnabled = true;
+                    if (!FastWardrobe.modMenuPool.IsAnyMenuOpen())
+                    {
+                        if (FastWardrobe.mainMenu != null)
+                            FastWardrobe.mainMenu.Visible = true;
+                        else
+                            FastWardrobe.Setup(Player);
+                    }
+                }
+                else
+                    FastWardrobe.Setup(Player);
+            }
+            else if (FastWardrobe.modMenuPool != null && FastWardrobe.mainMenu != null)
+            {
+                FastWardrobe.mainMenuListString.Clear();
+                FastWardrobe.mainMenu.Visible = false;
+                FastWardrobe.modMenuPool.CloseAllMenus();
+                FastWardrobe.mainMenu.Clear();
+                FastWardrobe.mainMenu = (UIMenu)null;
+                FastWardrobe.modMenuPool = (MenuPool)null;
+                Common.followCamera = false;
+            }
+        }
+        public static void Menu2(Ped Player)
+        {
+
+            if (FastWardrobe.inHatMenu)
+            {
+                Function.Call(Hash.CAN_PHONE_BE_SEEN_ON_SCREEN, (InputArgument)false);
+                Common.camTimer = 0;
+                if (Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, (InputArgument)0, (InputArgument)177) || Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, (InputArgument)0, (InputArgument)202) || Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, (InputArgument)0, (InputArgument)25))
+                {
+                    Common.followCamera = false;
+                    Player.Task.ClearAll();
+                    FastWardrobe.inHatMenu = false;
+                    FastWardrobe.mainMenu2ListString.Clear();
+                    FastWardrobe.mainMenu2.Visible = false;
+                    FastWardrobe.modMenuPool2.CloseAllMenus();
+                    FastWardrobe.mainMenu2.Clear();
+                    FastWardrobe.mainMenu2 = (UIMenu)null;
+                    FastWardrobe.modMenuPool2 = (MenuPool)null;
+                }
+                int num45 = Common.followCamera ? 1 : 0;
+                if (FastWardrobe.modMenuPool2 != null)
+                {
+                    FastWardrobe.modMenuPool2.ProcessMenus();
+                    FastWardrobe.modMenuPool2.ProcessMouse();
+                    FastWardrobe.modMenuPool2.MouseEdgeEnabled = true;
+                    if (!FastWardrobe.modMenuPool2.IsAnyMenuOpen())
+                    {
+                        if (FastWardrobe.mainMenu2 != null)
+                            FastWardrobe.mainMenu2.Visible = true;
+                        else
+                            FastWardrobe.Setup2(Player);
+                    }
+                }
+                else
+                    FastWardrobe.Setup2(Player);
+            }
+            else if (FastWardrobe.modMenuPool2 != null && FastWardrobe.mainMenu2 != null)
+            {
+                FastWardrobe.mainMenu2ListString.Clear();
+                FastWardrobe.mainMenu2.Visible = false;
+                FastWardrobe.modMenuPool2.CloseAllMenus();
+                FastWardrobe.mainMenu2.Clear();
+                FastWardrobe.mainMenu2 = (UIMenu)null;
+                FastWardrobe.modMenuPool2 = (MenuPool)null;
+                Common.followCamera = false;
+            }
+        }
+
+
+
+
+        public static void Setup(Ped ped)
+        {
+            Ped player = ped;
+            FastWardrobe.modMenuPool = new MenuPool();
+            FastWardrobe.mainMenu = new UIMenu("Glove Menu", "Select option");
+            FastWardrobe.modMenuPool.Add(FastWardrobe.mainMenu);
+            FastWardrobe.mainMenu.OnMenuClose += new MenuCloseEvent(FastWardrobe.onMenuClose);
+            UIMenuColoredItem uiMenu1 = new UIMenuColoredItem("Player's ~y~Gloves", FastWardrobe.btnColor1, FastWardrobe.btnColor2);
+            UIMenuColoredItem uiMenu2 = new UIMenuColoredItem("Disposable ~b~Latex", FastWardrobe.btnColor1, FastWardrobe.btnColor2);
+            UIMenuColoredItem RemoveGloves = new UIMenuColoredItem("Remove Gloves", FastWardrobe.btnColor1, FastWardrobe.btnColor2);
+            UIMenuColoredItem CloseMenu = new UIMenuColoredItem("Exit", Color.Transparent, Color.GhostWhite);
+            CloseMenu.SetRightBadge(UIMenuItem.BadgeStyle.Lock);
+            CloseMenu.TextColor = FastWardrobe.btnTextColor1;
+            CloseMenu.HighlightedTextColor = FastWardrobe.btnTextColor2;
+            RemoveGloves.SetRightBadge(UIMenuItem.BadgeStyle.Clothes);
+            RemoveGloves.TextColor = FastWardrobe.btnTextColor1;
+            RemoveGloves.HighlightedTextColor = FastWardrobe.btnTextColor2;
+        
+
+           
+            if (!FastWardrobe.mainMenu.MenuItems.Contains((UIMenuItem)uiMenu1))
+                FastWardrobe.mainMenu.AddItem((UIMenuItem)uiMenu1);
+            if (!FastWardrobe.mainMenu.MenuItems.Contains((UIMenuItem)uiMenu2))
+                FastWardrobe.mainMenu.AddItem((UIMenuItem)uiMenu2);
+            if (!FastWardrobe.mainMenu.MenuItems.Contains((UIMenuItem)RemoveGloves))
+                FastWardrobe.mainMenu.AddItem((UIMenuItem)RemoveGloves);
+            if (!FastWardrobe.mainMenu.MenuItems.Contains((UIMenuItem)CloseMenu))
+                FastWardrobe.mainMenu.AddItem((UIMenuItem)CloseMenu);
+            FastWardrobe.mainMenu.OnItemSelect += (ItemSelectEvent)((sender, item, index) =>
+            {
+                Model model;
+                /*
+                if (item == RemoveArmor)
+                {
+                    if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                    {
+                        //armorlevel = player.Armor;
+                        FastWardrobe.inMenu = false;
+                        player.Task.ClearAll();
+
+
+
+                        Vest.mainMenu.RefreshIndex();
+                        Vest.modMenuPool.CloseAllMenus();
+                        //Vest.bagRemove(Vest.bagModelReturn(ped), ped);
+                    }
+                    //else
+                    //  Main.Notify("~r~You cant stash your bag here", "IBAG", (int)byte.MaxValue, 0, 0, NotificationIcon.Ammunation);
+                }
+                */
+                if (item == uiMenu1)
+                {
+                    if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                    {
+
+
+                        Common.inMainMenu = false;
+                        InventoryBag.checkEquipedGear(player);
+                        player.Task.ClearAll();
+                        Function.Call(Hash.SET_CURRENT_PED_WEAPON, (InputArgument)(Entity)player, (InputArgument)2725352035U, (InputArgument)true);
+                        Script.Wait(100);
+                        HTools.Main.soundFX(player, "noise.wav", Common.assetFolder, 10f);
+                        string animDic = "switch@michael@closet";
+                        string animName = "closet_c";
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("PLAYER_ZERO"))
+                            FastWardrobe.PropsControlFunc(player, "MICHAELES GLOVES", 1, animDic, animName, 2000);
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("PLAYER_ONE"))
+                            FastWardrobe.PropsControlFunc(player, "FRANKLINS GLOVES", 1, animDic, animName, 2000);
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("PLAYER_TWO"))
+                            FastWardrobe.PropsControlFunc(player, "TREVORS GLOVES", 1, animDic, animName, 2000);
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
+                        {
+                            FastWardrobe.PropsControlFunc(player, "MPS GLOVES", 1, animDic, animName, 2000);
+                            
+                        }
+                        else
+                            model = player.Model;
+
+                    }
+
+
+                    FastWardrobe.inMenu = false;
+                    //player.Task.ClearAll();
+                    FastWardrobe.modMenuPool.CloseAllMenus();
+                    //Vest.bagRemove(Vest.bagModelReturn(ped), ped);
+                }
+                //else
+                //  Main.Notify("~r~You cant stash your bag here", "IBAG", (int)byte.MaxValue, 0, 0, NotificationIcon.Ammunation);
+
+                if (item == uiMenu2)
+                {
+                    if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                    {
+
+                        int gloves = FastWardrobe.getGloveCount(player, "Gloves");
+
+                        if (gloves == 0)
+                            return;
+                        gloves--;
+                        FastWardrobe.SaveGloves(player, "Gloves", gloves);
+                        Common.inMainMenu = false;
+                        InventoryBag.checkEquipedGear(player);
+                        player.Task.ClearAll();
+                        Function.Call(Hash.SET_CURRENT_PED_WEAPON, (InputArgument)(Entity)player, (InputArgument)2725352035U, (InputArgument)true);
+                        Script.Wait(100);
+                        HTools.Main.soundFX(player, "noise.wav", Common.assetFolder, 10f);
+                        string animDic = "switch@michael@closet";
+                        string animName = "closet_c";
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("PLAYER_ZERO"))
+                            FastWardrobe.PropsControlFunc(player, "MICHAELES LATEX GLOVES", 1, animDic, animName, 2000);
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("PLAYER_ONE"))
+                            FastWardrobe.PropsControlFunc(player, "FRANKLINS LATEX GLOVES", 1, animDic, animName, 2000);
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("PLAYER_TWO"))
+                            FastWardrobe.PropsControlFunc(player, "TREVORS LATEX GLOVES", 1, animDic, animName, 2000);
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
+                        {
+                            
+                            FastWardrobe.PropsControlFunc(player, "MPS GLOVES", 1, animDic, animName, 2000);
+                        }
+                        
+
+                        FastWardrobe.inMenu = false;
+                        FastWardrobe.modMenuPool.CloseAllMenus();
+
+                    }
+                }
+                if (item == RemoveGloves)
+                {
+                    if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                    {
+                        Common.inMainMenu = false;
+                        InventoryBag.checkEquipedGear(player);
+                        player.Task.ClearAll();
+                        Function.Call(Hash.SET_CURRENT_PED_WEAPON, (InputArgument)(Entity)player, (InputArgument)2725352035U, (InputArgument)true);
+                        Script.Wait(100);
+                        HTools.Main.soundFX(player, "noise.wav", Common.assetFolder, 10f);
+                        player.Task.PlayAnimation("switch@michael@closet", "closet_c", 4f, 2000, AnimationFlags.UpperBodyOnly | AnimationFlags.Secondary);
+                        Function.Call(Hash.SET_PED_COMPONENT_VARIATION, (InputArgument)(Entity)player, (InputArgument)5, (InputArgument)0, (InputArgument)0);
+
+
+
+                        FastWardrobe.inMenu = false;
+                        FastWardrobe.modMenuPool.CloseAllMenus();
+
+                    }
+                }
+
+                //   FastWardrobe.gloveCount--;
+                //   FastWardrobe.SaveGloves(player, "Gloves", FastWardrobe.gloveCount);
+                //   FastWardrobe.mainMenu.RefreshIndex();
+                //   FastWardrobe.inMenu = false;
+                //   FastWardrobe.modMenuPool.CloseAllMenus();
+
+
+                /*  if (item == LoadOutfit && (Entity)Vest.bagModelReturn(ped) != (Entity)null)
+                    {
+                        Vest.modMenuPool.CloseAllMenus();
+                        Vest.inMenu = false;
+                        Vest.LoadOutfitFunc(ped);
+                    }
+                    if (item == ChangeBagPosition && (Entity)Vest.bagModelReturn(ped) != (Entity)null)
+                    {
+
+                        Vest.modMenuPool.CloseAllMenus();
+                        Vest.inMenu = false;
+                    }*/
+                if (item != CloseMenu) //|| !((Entity)Vest.bagModelReturn(ped) != (Entity)null))
+                    return;
+                FastWardrobe.mainMenuListString.Clear();
+                FastWardrobe.inMenu = false;
+                //Vest.weaponInventoryAnim(Vest.bagModelReturn(player), player);
+            });
+        }
+
+
+
+
+
+        public static void Setup2(Ped ped)
+        {
+            Ped player = ped;
+            FastWardrobe.modMenuPool2 = new MenuPool();
+            FastWardrobe.mainMenu2 = new UIMenu("Hat Menu", "Select option");
+            FastWardrobe.modMenuPool2.Add(FastWardrobe.mainMenu2);
+            FastWardrobe.mainMenu2.OnMenuClose += new MenuCloseEvent(FastWardrobe.onMenuClose2);
+            UIMenu uiMenu1 = new UIMenu("Owned headwear: ", "Select Item");
+            UIMenuColoredItem RemoveHeadwear = new UIMenuColoredItem("Take off headwear", FastWardrobe.btnColor1, FastWardrobe.btnColor2);
+            UIMenuColoredItem CloseMenu = new UIMenuColoredItem("Exit", Color.Transparent, Color.GhostWhite);
+            CloseMenu.SetRightBadge(UIMenuItem.BadgeStyle.Lock);
+            CloseMenu.TextColor = FastWardrobe.btnTextColor1;
+            CloseMenu.HighlightedTextColor = FastWardrobe.btnTextColor2;
+            RemoveHeadwear.SetRightBadge(UIMenuItem.BadgeStyle.Clothes);
+            RemoveHeadwear.TextColor = FastWardrobe.btnTextColor1;
+            RemoveHeadwear.HighlightedTextColor = FastWardrobe.btnTextColor2;
+
+            if (!FastWardrobe.mainMenu2ListString.Contains((object)uiMenu1))
+            {
+                FastWardrobe.mainMenu2ListString.Add((object)uiMenu1);
+                UIMenu uiMenu4 = FastWardrobe.modMenuPool2.AddSubMenu(FastWardrobe.mainMenu2, "Auxillary");
+                FastWardrobe.mainMenu2.CurrentSelection = 0;
+                //uiMenu1 = FastWardrobe.modMenuPool2.AddSubMenu(FastWardrobe.mainMenu2, "Owned headwear:");
+                //FastWardrobe.mainMenu2ListString.Add((object)uiMenu1);
+
+            }
+
+
+            if (!FastWardrobe.mainMenu2.MenuItems.Contains((UIMenuItem)RemoveHeadwear))
+                FastWardrobe.mainMenu2.AddItem((UIMenuItem)RemoveHeadwear);
+            if (!FastWardrobe.mainMenu2.MenuItems.Contains((UIMenuItem)CloseMenu))
+                FastWardrobe.mainMenu2.AddItem((UIMenuItem)CloseMenu);
+            FastWardrobe.mainMenu2.OnItemSelect += (ItemSelectEvent)((sender, item, index) =>
+            {
+                Model model;
+                /*
+                if (item == RemoveArmor)
+                {
+                    if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                    {
+                        //armorlevel = player.Armor;
+                        FastWardrobe.inMenu = false;
+                        player.Task.ClearAll();
+
+
+
+                        Vest.mainMenu.RefreshIndex();
+                        Vest.modMenuPool.CloseAllMenus();
+                        //Vest.bagRemove(Vest.bagModelReturn(ped), ped);
+                    }
+                    //else
+                    //  Main.Notify("~r~You cant stash your bag here", "IBAG", (int)byte.MaxValue, 0, 0, NotificationIcon.Ammunation);
+                }
+                */
+                
+
+                    FastWardrobe.inHatMenu = false;
+                    //player.Task.ClearAll();
+                    FastWardrobe.modMenuPool2.CloseAllMenus();
+                    //Vest.bagRemove(Vest.bagModelReturn(ped), ped);
+                
+                //else
+                //  Main.Notify("~r~You cant stash your bag here", "IBAG", (int)byte.MaxValue, 0, 0, NotificationIcon.Ammunation);
+
+                if (item == RemoveHeadwear)
+                {
+                    if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                    {
+
+                        Common.inMainMenu = false;
+                        InventoryBag.checkEquipedGear(player);
+                        player.Task.ClearAll();
+                        Function.Call(Hash.SET_CURRENT_PED_WEAPON, (InputArgument)(Entity)player, (InputArgument)2725352035U, (InputArgument)true);
+                        Script.Wait(100);
+                        HTools.Main.soundFX(player, "noise.wav", Common.assetFolder, 10f);
+                        string animDic = "anim@mp_player_intupperface_palm";
+                        string animName = "exit";
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("PLAYER_ZERO"))
+                            FastWardrobe.PropsControlFunc(player, "MICHAELES HAT", 2, animDic, animName, 2000);
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("PLAYER_ONE"))
+                            FastWardrobe.PropsControlFunc(player, "FRANKLINS HAT", 2, animDic, animName, 2000);
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("PLAYER_TWO"))
+                            FastWardrobe.PropsControlFunc(player, "TREVORS HAT", 2, animDic, animName, 2000);
+                        model = player.Model;
+                        if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
+                        {
+                            FastWardrobe.PropsControlFunc(player, "MPS HAT", 2, animDic, animName, 2000);
+
+                        }
+                        else
+                            model = player.Model;
+                        
+
+                    }
+
+                    FastWardrobe.inHatMenu = false;
+                    FastWardrobe.modMenuPool2.CloseAllMenus();
+                }
+
+                //   FastWardrobe.gloveCount--;
+                //   FastWardrobe.SaveGloves(player, "Gloves", FastWardrobe.gloveCount);
+                //   FastWardrobe.mainMenu.RefreshIndex();
+                //   FastWardrobe.inMenu = false;
+                //   FastWardrobe.modMenuPool.CloseAllMenus();
+
+
+                /*  if (item == LoadOutfit && (Entity)Vest.bagModelReturn(ped) != (Entity)null)
+                    {
+                        Vest.modMenuPool.CloseAllMenus();
+                        Vest.inMenu = false;
+                        Vest.LoadOutfitFunc(ped);
+                    }
+                    if (item == ChangeBagPosition && (Entity)Vest.bagModelReturn(ped) != (Entity)null)
+                    {
+
+                        Vest.modMenuPool.CloseAllMenus();
+                        Vest.inMenu = false;
+                    }*/
+                if (item != CloseMenu) //|| !((Entity)Vest.bagModelReturn(ped) != (Entity)null))
+                    return;
+                FastWardrobe.mainMenu2ListString.Clear();
+                FastWardrobe.inHatMenu = false;
+                //Vest.weaponInventoryAnim(Vest.bagModelReturn(player), player);
+            });
+        }
+
+
+
+
+
+        public static void onMenuClose(UIMenu sender)
+        {
+            if (FastWardrobe.modMenuPool.IsAnyMenuOpen())
+                return;
+            FastWardrobe.modMenuPool.CloseAllMenus();
+            FastWardrobe.inMenu = false;
+        }
+        public static void onMenuClose2(UIMenu sender)
+        {
+            if (FastWardrobe.modMenuPool2.IsAnyMenuOpen())
+                return;
+            FastWardrobe.modMenuPool2.CloseAllMenus();
+            FastWardrobe.inHatMenu = false;
+        }
+
+        public static void SaveGloves(Ped ped, string elem, int num)
+        {
+            if (ped == null || !ped.Exists()) return;
+
+            string name = ((PedHash)ped.Model).ToString();
+            if (char.IsDigit(name[0]))
+                name = "CustomPed_" + name;
+
+            XElement weaponList = Common.doc.Element("WeaponList");
+            XElement pedElement = weaponList?.Element(name);
+            if (pedElement == null)
+            {
+                pedElement = new XElement(name);
+                weaponList.Add(pedElement);
+                Common.saveDoc();
+            }
+
+            XElement suppliesElement = pedElement.Element("Supplies");
+            if (suppliesElement == null)
+            {
+                suppliesElement = new XElement("Supplies");
+                pedElement.Add(suppliesElement);
+                Common.saveDoc();
+            }
+
+            XElement itemElement = suppliesElement.Element(elem);
+            if (itemElement == null)
+            {
+                itemElement = new XElement(elem);
+                suppliesElement.Add(itemElement);
+            }
+
+            XElement countElement = itemElement.Element("Count");
+            if (countElement == null)
+            {
+                countElement = new XElement("Count", num);
+                itemElement.Add(countElement);
+            }
+            else
+            {
+                countElement.Value = num.ToString();
+            }
+
+            Common.saveDoc();
+            FastWardrobe.areglovesbought = true;
+        }
+
+
+        public static int getGloveCount(Ped ped, string elem)
+        {
+            string name = ((PedHash)ped.Model).ToString();
+            if (char.IsDigit(name[0]))
+                name = "CustomPed_" + name;
+
+            XElement weaponList = Common.doc.Element("WeaponList");
+            XElement pedElement = weaponList?.Element(name);
+            XElement suppliesElement = pedElement?.Element("Supplies");
+            XElement itemElement = suppliesElement?.Element(elem);
+            XElement countElement = itemElement?.Element("Count");
+
+            if (countElement != null && int.TryParse(countElement.Value, out int plates))
+                return plates;
+
+            return 0;
+        }
+
+        public static bool HasGloveCount(Ped ped, string elem)
+        {
+            string name = ((PedHash)ped.Model).ToString();
+            if (char.IsDigit(name[0]))
+                name = "CustomPed_" + name;
+
+            XElement weaponList = Common.doc.Element("WeaponList");
+            XElement pedElement = weaponList?.Element(name);
+            XElement suppliesElement = pedElement?.Element("Supplies");
+            XElement itemElement = suppliesElement?.Element(elem);
+            XElement countElement = itemElement?.Element("Count");
+
+            if (countElement != null && int.TryParse(countElement.Value, out int gloves) && gloves > 0)
+            {
+                
+                if (gloves == FastWardrobe.glovesCountMax)
+                    FastWardrobe.areglovesbought = true;
+                return true;
+
+            }
+
+            return false;
+        }
+
+
 
         public static void PropsControlFunc(
           Ped ped,

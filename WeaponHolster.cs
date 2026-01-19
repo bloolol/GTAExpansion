@@ -70,6 +70,7 @@ namespace GTAExpansion
         public static Prop holster;
         public static Ped player;
         public static Ped prevPlayer;
+        public static WeaponHash detectedpistol = (WeaponHash)0;
         public static WeaponHash choosenPistol = (WeaponHash)0;
         public static bool pistolChanged = false;
         public static Prop HolstedPistolPrev;
@@ -103,12 +104,14 @@ namespace GTAExpansion
                         WeaponHolster.holster = allProps[index];
                         WeaponHolster.AttachHolster(ped);
                         WeaponHolster.holsterSet = true;
+                        WeaponHolster.hasHolster = true;
                         break;
                     }
                     if (allProps[index].IsAttachedTo((Entity)ped))
                     {
                         WeaponHolster.holster = allProps[index];
                         WeaponHolster.holsterSet = true;
+                        WeaponHolster.hasHolster = true;
                         break;
                     }
                 }
@@ -280,6 +283,8 @@ namespace GTAExpansion
             {
                 int num = Function.Call<int>(Hash.GET_PED_BONE_INDEX, (InputArgument)(Entity)ped, (InputArgument)attachBone);
                 Function.Call(Hash.ATTACH_ENTITY_TO_ENTITY, (InputArgument)(Entity)holsted_pistol, (InputArgument)(Entity)ped, (InputArgument)num, (InputArgument)attachPos.X, (InputArgument)attachPos.Y, (InputArgument)attachPos.Z, (InputArgument)attachRot.X, (InputArgument)attachRot.Y, (InputArgument)attachRot.Z, (InputArgument)true, (InputArgument)true, (InputArgument)false, (InputArgument)true, (InputArgument)2, (InputArgument)true);
+                if (Function.Call<bool>(Hash.IS_PLAYING_PHONE_GESTURE_ANIM, (InputArgument)(Entity)ped))
+                    return;
                 if (!Common.inMainMenu && !InventoryBag.inMenu && !Main.isOccupiedNative(ped))
                 {
                     if (PositionTypeParam == 1)
@@ -534,10 +539,10 @@ namespace GTAExpansion
             if ((Entity)WeaponHolster.HolstedPistol != (Entity)null && WeaponHolster.HolstedPistol.Exists())
             {
                 WeaponHolster.HolstedPistol = (Prop)null;
-                Function.Call(Hash.REMOVE_WEAPON_FROM_PED, (InputArgument)(Entity)ped, (InputArgument)(Enum)WeaponHolster.choosenPistol);
+                //Function.Call(Hash.REMOVE_WEAPON_FROM_PED, (InputArgument)(Entity)ped, (InputArgument)(Enum)WeaponHolster.choosenPistol);
             }
             for (int index = 0; index < Common.allWeaponModels.Length; ++index)
-                WeaponHolster.checkPistolAfterScriptReloadByModel(Game.Player.Character, Common.allWeaponModels[index].Hash, WeaponHolster.HolstedPistol, WeaponHolster.HolstedNonPistolWeapon);
+                WeaponHolster.checkPistolAfterScriptReloadByModel(ped, Common.allWeaponModels[index].Hash, WeaponHolster.HolstedPistol, WeaponHolster.HolstedNonPistolWeapon);
         }
     }
 }

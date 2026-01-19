@@ -44,6 +44,9 @@ namespace GTAExpansion
         public static int foodCost = ScriptSettings.Load("scripts\\Expansion\\Expansion.ini").GetValue<int>("PRICES", "FOOD_PRICE", 10);
         public static int curHungerLvl = 0;
         public static int curThirstLvl = 0;
+
+       // public static int curHungerLvl = 0
+       // public static int curThirstLvl = 0;
         public static string _curPedsFood = "";
         public static string _curPedsDrink = "";
         public static string foodModel = "prop_choc_meto";
