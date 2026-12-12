@@ -261,11 +261,7 @@ namespace GTAExpansion
         (InputArgument) smallWeapons.GetHashCode(),
         (InputArgument) false
                 }))
-                {
-
-                    WeaponHolster.detectedpistol = (WeaponHash)smallWeapons.GetHashCode();
                     ++num;
-                }
             }
             return num;
 
@@ -894,7 +890,7 @@ namespace GTAExpansion
                     source = ((IEnumerable<InstructionBtn>)source).Append<InstructionBtn>(Common.common_btns[index1]).ToArray<InstructionBtn>();
                     ++index1;
                 }
-                if (WeaponHolster.holster_module_active && !hasHolster)
+                if (WeaponHolster.holster_module_active && hasHolster)
                 {
                     string label = "Uncheck holster";
                     if (!Common.buyHolster)
@@ -1155,11 +1151,18 @@ namespace GTAExpansion
                 Common.common_btns[index1] = Main.setBtn(Common.common_btns[index1], Control.Attack, "Buy dufflebag (" + InventoryBag.BagPrice.ToString() + "$)");
                 InstructionBtn[] array = ((IEnumerable<InstructionBtn>)source).Append<InstructionBtn>(Common.common_btns[index1]).ToArray<InstructionBtn>();
                 int index14 = index1 + 1;
-                Common.common_btns[index14] = Main.setBtn(Common.common_btns[index14], Control.Aim, "Buy holster (" + WeaponHolster.HolsterPrice.ToString() + "$)");    
-                source = ((IEnumerable<InstructionBtn>)array).Append<InstructionBtn>(Common.common_btns[index14]).ToArray<InstructionBtn>();
+                //recently added
+                //WeaponHolster.hasHolster = WeaponHolster.doesPedHasHolster(player);
+                if (WeaponHolster.holster_module_active && !hasHolster && !WeaponHolster.hasHolster)
+                {
+                    Common.common_btns[index14] = Main.setBtn(Common.common_btns[index14], Control.Aim, "Buy holster (" + WeaponHolster.HolsterPrice.ToString() + "$)");
+                    source = ((IEnumerable<InstructionBtn>)array).Append<InstructionBtn>(Common.common_btns[index14]).ToArray<InstructionBtn>();
+                    //index1 = index14 + 1;
+                }
                 index1 = index14 + 1;
                 WeaponJamming.cleaningToolsCount = Common.getSupplies(player, "weapon_tools");
-                if (WeaponJamming.cleaningToolsCount <= WeaponJamming.cleaningToolsMax)
+                WeaponJamming.hasCleaningTools = Common.getSupplies(player, "weapon_tools") > 0;
+                if (/*WeaponJamming.cleaningToolsCount <= WeaponJamming.cleaningToolsMax ||*/ !WeaponJamming.hasCleaningTools)
                 {
                     Function.Call(Hash.DISABLE_CONTROL_ACTION, (InputArgument)0, (InputArgument)26, (InputArgument)true);
                     Common.common_btns[index1] = Main.setBtn(Common.common_btns[index1], Control.LookBehind, "Buy cleaning kit (" + WeaponJamming.weaponToolsPrice.ToString() + "$)");
@@ -1175,7 +1178,7 @@ namespace GTAExpansion
                     source = ((IEnumerable<InstructionBtn>)source).Append<InstructionBtn>(Common.common_btns[index1]).ToArray<InstructionBtn>();
                     ++index1;
                 }
-                if (!OnFootRadio.isHeadsetBought)
+                if (!OnFootRadio.isHeadsetBought /*&&*/ )
                 {
                     string label = "Uncheck headset";
                     if (!Common.buyHeadset)
@@ -1664,8 +1667,6 @@ namespace GTAExpansion
                 {
                     var ped = Game.Player.Character;
                     if (ped == null || !ped.Exists() || ped.IsAlive) return;
-
-                Vest.ClearArmor(ped);
 
                     // Remove current or previous inventory bag
                     if (InventoryBag.cur_bag != null && InventoryBag.cur_bag.Exists() && InventoryBag.cur_bag.IsAttached())

@@ -10,6 +10,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Drawing;
 
+
+
 namespace GTAExpansion
 {
     internal static class PlayerActions 
@@ -50,7 +52,7 @@ namespace GTAExpansion
         public static void Point()
         {
             ped = Game.Player.Character;
-            if (ped.IsAiming || WeedShop.Main.getSmokingStep != 0 || ped.IsInVehicle() || ped.IsSittingInVehicle())
+            if (ped.IsAiming ||  WeedShop.Main.getSmokingStep != 0 || ped.IsInVehicle() || ped.IsSittingInVehicle())
                 return;
             config = ScriptSettings.Load("scripts\\MP_Point.ini");
             if (once)
