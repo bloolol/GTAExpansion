@@ -776,7 +776,8 @@ namespace GTAExpansion
           bool silencerModeActiveParam = false,
           bool aimingStyleModeActiveParam = true,
           bool readyToIgnite = false,
-          bool canSwitchAimingStyleParam = false)
+          bool canSwitchAimingStyleParam = false
+          )
         {
             InstructionBtn[] source = new InstructionBtn[0];
             int index1 = 0;
@@ -1322,6 +1323,59 @@ namespace GTAExpansion
             suppliesElement.RemoveAll();
             Common.saveDoc();
         }
+
+        //Weapon Removal from Dufflebag after purchase from previous Dufflebag if bought.
+
+        public static void DeleteWeaponsInDuffleBag(Ped ped)
+        {
+            if (ped == null || !ped.Exists() || ped.IsAlive) return;
+
+            string name = ((PedHash)ped.Model).ToString();
+            if (char.IsDigit(name[0]))
+                name = "CustomPed_" + name;
+
+            var weaponList = Common.doc.Element("WeaponList");
+            if (weaponList == null) return;
+
+            var pedElement = weaponList.Element(name);
+            if (pedElement == null) return;
+
+            var weaponsElement = pedElement.Element("Weapons");
+            if (weaponsElement == null) return;
+
+            // Remove all child elements under <Supplies>
+            weaponsElement.RemoveAll();
+            Common.saveDoc();
+        }
+        // Common functionality with method above
+        public static void ClearWeapons(Ped ped)
+        {
+            if (ped == null || !ped.Exists() || ped.IsAlive)
+                return;
+
+            string name = ((PedHash)ped.Model).ToString();
+
+            if (char.IsDigit(name[0]))
+                name = "CustomPed_" + name;
+
+            XElement weaponList = Common.doc.Element("WeaponList");
+            if (weaponList == null)
+                return;
+
+            XElement pedElement = weaponList.Element(name);
+            if (pedElement == null)
+                return;
+
+            XElement weaponsElement = pedElement.Element("Weapons");
+            if (weaponsElement == null)
+                return;
+
+            // Remove all weapon entries
+            weaponsElement.RemoveAttributes();
+
+            Common.saveDoc();
+        }
+
 
         public static void saveDoc(XDocument _doc = null)
         {

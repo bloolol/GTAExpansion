@@ -1168,7 +1168,8 @@ namespace GTAExpansion
                     {
                         if (Common.purchaseType == bag)
                         {
-                            InventoryBag.ClearInventoryData(Player);
+                            //InventoryBag.ClearInventoryData(Player);
+                            //Common.DeleteWeaponsInDuffleBag(Player);
                             InventoryBag.bagSet(InventoryBag.bagModelCheck(Player), Player);
                             Function.Call(Hash.SET_TEXT_COLOUR, (InputArgument)0, (InputArgument)(int)byte.MaxValue, (InputArgument)0, (InputArgument)100);
                             Notification.Show("Dufflebag has been ~g~purchased", true);
@@ -3401,6 +3402,7 @@ namespace GTAExpansion
                 OnFootRadio.isHeadsetBought = false;
                 Vest.armortakenoff = false;
                 Common.ClearedItemsWhenDeadXML();
+                InventoryBag.ClearInventoryData(Player);
                 Common.ClearItemsWhenDead();
                 Common.clearTrash();
                 Common.DeleteSupplies(Player);
