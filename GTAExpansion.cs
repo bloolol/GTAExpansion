@@ -1088,20 +1088,24 @@ namespace GTAExpansion
                 Common.Draw(11, cameraModuleParam: false, swingWeaponModuleParam: false, laserSightModuleParam: false, weaponJamningModuleParam: false);
                 if (Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, (InputArgument)0, (InputArgument)24) && !Game.Player.IsAiming)
                 {
-                    Common.purchaseType = bag;
-                    Common.purchaseSum = InventoryBag.BagPrice;
-                    Common.purchaseProcess = true;
+                    if (!InventoryBag.hasBag)
+                    {
+                        Common.purchaseType = bag;
+                        Common.purchaseSum = InventoryBag.BagPrice;
+                        Common.purchaseProcess = true;
+                    }
                 }
-                if (Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, (InputArgument)0, (InputArgument)25) && !Game.Player.IsAiming)
+                if (Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, (InputArgument)0, (InputArgument)25) && !Game.Player.IsAiming && !WeaponHolster.hasHolster)
                 {
                     Common.purchaseType = holster;
                     Common.purchaseSum = WeaponHolster.HolsterPrice;
                     Common.purchaseProcess = true;
                 }
+                WeaponJamming.cleaningToolsCount = Common.getSupplies(Player, "weapon_tools");
                 if (Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, (InputArgument)0, (InputArgument)26) && !Game.Player.IsAiming)
                 {
                     WeaponJamming.cleaningToolsCount = Common.getSupplies(Player, "weapon_tools");
-                    if (WeaponJamming.cleaningToolsCount <= WeaponJamming.cleaningToolsMax)
+                    if (WeaponJamming.cleaningToolsCount < WeaponJamming.cleaningToolsMax)
                     {
                         Common.purchaseType = tools;
                         Common.purchaseSum = WeaponJamming.weaponToolsPrice;
@@ -1111,7 +1115,7 @@ namespace GTAExpansion
                 if (Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, (InputArgument)0, (InputArgument)22) && !Game.Player.IsAiming)
                 {
                     Vest.armorPlateCount = Vest.getArmorPlateCount(Player, "Armor_Plates");
-                    if (Vest.armorPlateCount <= Vest.armorPlatesMax)
+                    if (Vest.armorPlateCount < Vest.armorPlatesMax)
                     {
                         Common.purchaseType = plates;
                         Common.purchaseSum = Vest.armorPlatePrice;
