@@ -83,7 +83,7 @@ namespace GTAExpansion
             player = Game.Player.Character;
             Player character = Game.Player;
             Weapon current = player.Weapons.Current;
-            if (ActivateSelectiveFire && (current.Hash == WeaponHash.AdvancedRifle || current.Hash == WeaponHash.APPistol || current.Hash == WeaponHash.AssaultRifle || current.Hash == WeaponHash.AssaultSMG || current.Hash == WeaponHash.BullpupRifle || current.Hash == WeaponHash.CarbineRifle || current.Hash == WeaponHash.CombatPDW || current.Hash == WeaponHash.Gusenberg || current.Hash == WeaponHash.MachinePistol || current.Hash == WeaponHash.MicroSMG || current.Hash == WeaponHash.SMG || current.Hash == WeaponHash.SpecialCarbine))
+            if (ActivateSelectiveFire && (current.Hash == WeaponHash.AdvancedRifle || current.Hash == WeaponHash.APPistol || current.Hash == WeaponHash.AssaultRifle || current.Hash == WeaponHash.AssaultSMG || current.Hash == WeaponHash.BullpupRifle || current.Hash == WeaponHash.CarbineRifle || current.Hash == WeaponHash.CombatPDW || current.Hash == WeaponHash.Gusenberg || current.Hash == WeaponHash.MachinePistol || current.Hash == WeaponHash.MicroSMG || current.Hash == WeaponHash.SMG || current.Hash == WeaponHash.SpecialCarbine || current.Hash == WeaponHash.BattleRifle ))
             {
                 ammo = player.Weapons.Current.Ammo;
                 capableWeapon = true;
