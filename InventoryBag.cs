@@ -345,11 +345,13 @@ namespace GTAExpansion
                         }
                         Common.saveDoc();
                     }
+                    
                     InventoryBag.modMenuPool.CloseAllMenus();
                     InventoryBag.inMenu = false;
                     if (!((Entity)InventoryBag.bagModelReturn(ped) != (Entity)null))
                         return;
                     InventoryBag.weaponInventoryAnim(InventoryBag.bagModelReturn(ped), ped);
+                    
                 });
                 uiMenu3.OnCheckboxChange += (CheckboxChangeEvent)((sender, item, index) =>
                 {

@@ -13,11 +13,12 @@ using static GTAExpansion.Common;
 
 namespace GTAExpansion
 {
-    public  class WeaponFunctions : Script
+    public class WeaponFunctions : Script
     {
         private static List<Entity> droppedWeapons = new List<Entity>();
         private Dictionary<Entity, WeaponProperties> weaponProperties = new Dictionary<Entity, WeaponProperties>();
         private Entity weaponToAttach = (Entity)null;
+        private Entity weaponToAttach2 = (Entity)null;
 
         public static bool IsCarryingWeaponAsProp;
         private bool isCarryingWeaponAsProp = false;
@@ -28,9 +29,10 @@ namespace GTAExpansion
         private int BigWeapon;
         private int SmallWeapon;
         private static bool weapononvest = false;
+        private static bool isanimplaying = false;
         public WeaponFunctions()
         {
-            
+
             this.Tick += new EventHandler(this.OnTick);
             this.KeyDown += new KeyEventHandler(this.DropWeapon2);
             this.KeyDown += new KeyEventHandler(this.AttemptPickupWeapon5);
@@ -48,7 +50,7 @@ namespace GTAExpansion
             this.KeyUp += new KeyEventHandler(Peeking.onKeyUp);
 
             this.KeyUp += new KeyEventHandler(SelectiveFire.OnKeyUp);
-            
+
         }
 
 
@@ -57,9 +59,9 @@ namespace GTAExpansion
             if (Game.IsPaused)
                 return;
 
-                weaponPickupTick2();
-            
-           
+            weaponPickupTick2();
+
+
 
         }
 
@@ -69,7 +71,7 @@ namespace GTAExpansion
             if (e.KeyCode == Keys.E)
                 isPickupInProgress = false;
         }
-        public  void RagDollWeaponDrop()
+        public void RagDollWeaponDrop()
         {
             Ped Player = Game.Player.Character;
             if (Player.IsDead)
@@ -88,7 +90,7 @@ namespace GTAExpansion
         }
         private void HandleWeaponPickup()
         {
-            if (weaponToAttach == null) return;
+            if (weaponToAttach == null || weaponToAttach2 == null) return;
 
             if (weaponProperties.TryGetValue(weaponToAttach, out WeaponProperties props))
             {
@@ -98,7 +100,20 @@ namespace GTAExpansion
                 weaponToAttach.Delete();
                 Game.Player.Character.Task.ClearAll();
             }
+            else if (weaponToAttach2 != null)
+            {
+                // Function.Call(Hash.GIVE_WEAPON_TO_PED, (InputArgument)Game.Player.Handle, (InputArgument)weaponToAttach2.GetHashCode(), (InputArgument)10, (InputArgument)false, (InputArgument)true);
+                //GiveWeaponToPlayer2((WeaponHash)weaponToAttach.GetHashCode());
+                // droppedWeapons.Remove(weaponToAttach);
+                //weaponProperties.Remove(weaponToAttach);
+                //weaponToAttach.Delete();
+                if (isanimplaying)
+                    Game.Player.Character.Task.ClearAll();
+                Notification.PostTicker("pickup", true);
+                isanimplaying = false;
 
+            }
+            weaponToAttach2 = null;
             weaponToAttach = null;
         }
         private void HandleAutoDrop()
@@ -129,8 +144,8 @@ namespace GTAExpansion
                     }
 
                 }
-                else 
-                
+                else
+
                 {
                     if (WeaponFunctions.IsCarryingWeaponAsProp && !weapononvest && SmallWeapon > 0)
                         Function.Call(Hash.SET_CAN_PED_SELECT_INVENTORY_WEAPON, Player, WeaponHolster.detectedpistol, false);
@@ -181,6 +196,10 @@ namespace GTAExpansion
                 {
                     if (count > 1 && count < 5)
                     {
+
+
+
+
                         DropWeapon3(); // Auto-drop if more than one weapon
                     }
                     else if (count >= 5)
@@ -254,18 +273,18 @@ namespace GTAExpansion
                     if (ControlNotPressed)
                         Script.Wait(50);
 
-                    if ((isUnarmed && !isEnteringVehicle)   || (current == WeaponGroup.Pistol && !isEnteringVehicle))
+                    if ((isUnarmed && !isEnteringVehicle) || (current == WeaponGroup.Pistol && !isEnteringVehicle))
                         if (!has2Primaries)
-                        ToggleCarryModeOn2();
+                            ToggleCarryModeOn2();
                         else
-                        ToggleCarryModeOn4();
+                            ToggleCarryModeOn4();
 
                     if (!isUnarmed && isEnteringVehicle)
-                            ToggleCarryModeOff2();
-                    if (isCarryingWeaponAsProp && (current != WeaponGroup.Unarmed || current != WeaponGroup.Pistol) && (current == WeaponGroup.AssaultRifle || current == WeaponGroup.Shotgun || current == WeaponGroup.MG || current == WeaponGroup.SMG || current == WeaponGroup.Sniper|| current == WeaponGroup.Heavy))
+                        ToggleCarryModeOff2();
+                    if (isCarryingWeaponAsProp && (current != WeaponGroup.Unarmed || current != WeaponGroup.Pistol) && (current == WeaponGroup.AssaultRifle || current == WeaponGroup.Shotgun || current == WeaponGroup.MG || current == WeaponGroup.SMG || current == WeaponGroup.Sniper || current == WeaponGroup.Heavy))
                     {
                         if (!has2Primaries)
-                        ToggleCarryModeOff2();
+                            ToggleCarryModeOff2();
                         else
                             ToggleCarryModeOff4();
                     }
@@ -274,28 +293,28 @@ namespace GTAExpansion
                 {
                     ToggleCarryModeOff2();
                 }
-               
-              
-                    if (ped.Armor == 0)
-                    {
-                      if (isCarryingWeaponAsProp && weapononvest)
+
+
+                if (ped.Armor == 0)
+                {
+                    if (isCarryingWeaponAsProp && weapononvest)
                     {
                         ToggleCarryModeOff2();
                         ToggleCarryModeOn2();
 
                     }
-                    
 
-                    }
-             //   else if (ped.Armor > 0)
-               // {
-                 //   if (isCarryingWeaponAsProp)
-                   // {
-                     //   ToggleCarryModeOff2();
-                     //   ToggleCarryModeOn2();
 
-                    //}
-            //    }
+                }
+                //   else if (ped.Armor > 0)
+                // {
+                //   if (isCarryingWeaponAsProp)
+                // {
+                //   ToggleCarryModeOff2();
+                //   ToggleCarryModeOn2();
+
+                //}
+                //    }
             }
             else
             {
@@ -398,7 +417,7 @@ namespace GTAExpansion
 
                 // Fallback: if we didn't find a different primary, use the first primary the ped has (existing behavior)
 
-                
+
 
                 if (otherPrimary == WeaponHash.Unarmed)
                     return;
@@ -582,7 +601,7 @@ namespace GTAExpansion
                     }
                 }
 
-                if (current3 == null || current3 == WeaponHash.Unarmed )
+                if (current3 == null || current3 == WeaponHash.Unarmed)
                     return;
 
 
@@ -613,7 +632,7 @@ namespace GTAExpansion
                     if (character.Armor == 0)
                         Function.Call(Hash.ATTACH_ENTITY_TO_ENTITY, (InputArgument)this.carriedWeaponEntity.Handle, (InputArgument)character.Handle, (InputArgument)num, (InputArgument)0.15f, (InputArgument)0.0f, (InputArgument)0.0f, (InputArgument)(-110f), (InputArgument)(-50f), (InputArgument)0.0f, (InputArgument)false, (InputArgument)false, (InputArgument)false, (InputArgument)false, (InputArgument)2, (InputArgument)true);
                     else
-                    { 
+                    {
                         int num2 = Function.Call<int>(Hash.GET_PED_BONE_INDEX, new InputArgument[2]
                     {
           (InputArgument) (Entity) character,
@@ -808,8 +827,8 @@ namespace GTAExpansion
 
 
             }
-             
-        
+
+
 
         }
         private void ToggleCarryModeOff3()
@@ -1028,7 +1047,7 @@ namespace GTAExpansion
 
         private void AttemptPickupWeapon5(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode != Keys.E || isPickupInProgress)
+            if (e.KeyCode != Keys.E || isPickupInProgress || (e.KeyCode == Keys.E && isPickupInProgress))
                 return;
             Ped Player = Game.Player.Character;
 
@@ -1037,13 +1056,38 @@ namespace GTAExpansion
                     return;
                 isPickupInProgress = true;
                 Entity closestDroppedWeapon = this.GetClosestDroppedWeapon(Player.Position, 3f);
-                if (closestDroppedWeapon == null || !this.weaponProperties.ContainsKey(closestDroppedWeapon))
+                Entity closestDroppedWeapon2 = this.GetClosestWeaponPickup2(Player.Position, 3f);
+            if (closestDroppedWeapon2 != null && closestDroppedWeapon == null)
+            {
+                
+                //closestDroppedWeapon = closestDroppedWeapon2;
+                //droppedWeapons.Add(closestDroppedWeapon);
+                
+                //WeaponHash temp = (WeaponHash)closestDroppedWeapon.GetHashCode();
+                //Weapon temp2;
+                //    int rawHash = Function.Call<int>(Hash.GET_WEAPON_TYPE_FROM_PICKUP_TYPE, closestDroppedWeapon.Handle);
+              //  WeaponHash weaponHash = (WeaponHash)rawHash;
+
+               // weaponProperties[closestDroppedWeapon] = new WeaponProperties();
+                //this.weaponProperties[closestDroppedWeapon] = closestDroppedWeapon;
+            }
+       
+
+            if ((closestDroppedWeapon == null || !this.weaponProperties.ContainsKey(closestDroppedWeapon))) //&& closestDroppedWeapon2 == null)
                 {
                     GTA.UI.Screen.ShowSubtitle("No weapon or NPC nearby to pick up.", 2000);
                 }
-                else
-                {
-                    droppedWeapons.Add(closestDroppedWeapon); //testing this statement
+
+            else
+            {
+             //   if (closestDroppedWeapon2 != null && closestDroppedWeapon == null)
+              //  {
+             //       closestDroppedWeapon = closestDroppedWeapon2;
+                    
+           //     }
+              //  else
+          //          droppedWeapons.Add(closestDroppedWeapon); //testing this statement
+
                 if (WeaponHolster.hasHolster)
                 {
 
@@ -1068,7 +1112,7 @@ namespace GTAExpansion
                                 DropBigWeapon2();
 
                         }
-                        }
+                    }
                     else
                         if ((Player.Weapons.Current != null && (Player.Weapons.Current.Group == WeaponGroup.Pistol)))
                     {
@@ -1109,39 +1153,128 @@ namespace GTAExpansion
                   if (Player.Weapons.Current != null || AllWeaponsCount(Player) >= 2)
                         //if (AllWeaponsCount(Player) >= 2)
                         this.DropWeapon3();
-                  //  }
+                    //  }
 
                 }
                 else
                 {
                     if (Player.Weapons.Current != null || AllWeaponsCount(Player) >= 2)
                         //if (AllWeaponsCount(Player) >= 2)
+                       
                         this.DropWeapon3();
                 }
-                 //   if (Player.Weapons.Current != null || AllWeaponsCount(Player) >= 2)
-                    //if (AllWeaponsCount(Player) >= 2)
-                   // this.DropWeapon3();
+                //   if (Player.Weapons.Current != null || AllWeaponsCount(Player) >= 2)
+                //if (AllWeaponsCount(Player) >= 2)
+                // this.DropWeapon3();
 
 
-                    this.weaponToAttach = closestDroppedWeapon;
+                this.weaponToAttach = closestDroppedWeapon;
 
-                    float num1 = this.weaponToAttach.Position.Z - Function.Call<Vector3>(
-                        Hash.GET_PED_BONE_COORDS, Player, 24816, 0.0f, 0.0f, 0.0f).Z;
 
-                    float num2 = 0.5f;
-                    float num3 = 0.3353f;
 
-                    if (num1 < -num2)
-                        this.PlayPickupAnimation(Player);
-                    else if (num1 > num3)
-                        this.PlayHighPickupAnimation(Player);
+                float num1 = this.weaponToAttach.Position.Z - Function.Call<Vector3>(
+                    Hash.GET_PED_BONE_COORDS, Player, 24816, 0.0f, 0.0f, 0.0f).Z;
+
+                float num2 = 0.5f;
+                float num3 = 0.3353f;
+
+                if (num1 < -num2)
+                    this.PlayPickupAnimation(Player);
+                else if (num1 > num3)
+                    this.PlayHighPickupAnimation(Player);
+                else
+                    this.PlayMidPickupAnimation(Player);
+
+
+            }
+
+
+            if (closestDroppedWeapon2 != null && closestDroppedWeapon == null) //&& GTA.UI.Hud.IsComponentActive(HudComponent.HelpText))
+            {
+
+                
+                //Function.Call(Hash.GIVE_WEAPON_TO_PED, (InputArgument)Player, (InputArgument)(WeaponHash)closestDroppedWeapon2.GetHashCode(), (InputArgument)5, (InputArgument)false, (InputArgument)false);
+
+                //weaponToAttach = closestDroppedWeapon2;
+                //droppedWeapons.Add(closestDroppedWeapon2);
+                //this.weaponProperties[closestDroppedWeapon2] = GetWeaponPropertiesFromPickup(closestDroppedWeapon2);
+
+                if (Player.Weapons.Current != null && (Player.Weapons.Current.Group == WeaponGroup.AssaultRifle || Player.Weapons.Current.Group == WeaponGroup.SMG || Player.Weapons.Current.Group == WeaponGroup.Shotgun || Player.Weapons.Current.Group == WeaponGroup.Sniper || Player.Weapons.Current.Group == WeaponGroup.Heavy))
+                //DropWeapon3();
+                {
+                    if (Player.Armor == 0)
+                    {
+                        if (GetBigWeaponCount2(Player) >= 1 || smallWeaponsCount2(Player) >= 1)
+                            DropBigWeapon2();
+                    }
                     else
-                        this.PlayMidPickupAnimation(Player);
+                    {
+                        if (GetBigWeaponCount2(Player) >= 1 || smallWeaponsCount2(Player) > 1)
+                            DropBigWeapon2();
 
+                    }
+                }
+                else
+                    if ((Player.Weapons.Current != null && (Player.Weapons.Current.Group == WeaponGroup.Pistol)))
+                {
+                    if (Player.Armor == 0)
+                    {
+                        if (GetBigWeaponCount2(Player) >= 1)
+                        {
+                            DropSmallWeapon();
+                            //  secondPrimary = true;
+                        }
+                        else if (smallWeaponsCount2(Player) >= 1)
+                        {
+                            DropSmallWeapon();
+                        }
+                    }
+                    else
+                    {
+                        if (GetBigWeaponCount2(Player) >= 1)
+                        {
+                            DropSmallWeapon();
+                            //  secondPrimary = true;
+                        }
+                        else if (smallWeaponsCount2(Player) >= 1)
+                        {
+                            DropSmallWeapon();
+                        }
+                    }
 
                 }
-            
-          
+                else if (SmallWeapon > 1 && SmallWeapon < 5)
+                    DropSmallWeapon();
+
+
+                //    }
+                // else 
+                // {
+                else
+              if (Player.Weapons.Current != null || AllWeaponsCount(Player) >= 2)
+                    //if (AllWeaponsCount(Player) >= 2)
+                    this.DropWeapon3();
+                //  }
+
+                weaponToAttach2 = closestDroppedWeapon2;
+                float num1 = weaponToAttach2.Position.Z - Function.Call<Vector3>(
+                    Hash.GET_PED_BONE_COORDS, Player, 24816, 0.0f, 0.0f, 0.0f).Z;
+                float num2 = 0.5f;
+                float num3 = 0.3353f;
+                if (num1 < -num2)
+                    this.PlayPickupAnimation(Player);
+                else if (num1 > num3)
+                    this.PlayHighPickupAnimation(Player);
+                else
+                    this.PlayMidPickupAnimation(Player);
+                isanimplaying = true;
+                //closestDroppedWeapon2.Delete();
+
+                Function.Call(Hash.GIVE_WEAPON_TO_PED, (InputArgument)Player, (InputArgument)(WeaponHash)closestDroppedWeapon2.GetHashCode(), (InputArgument)5, (InputArgument)false, (InputArgument)false);
+
+            }
+
+
         }
 
         /* BACKUP
@@ -1333,11 +1466,11 @@ namespace GTAExpansion
                 return;
             // if (current.Hash == WeaponHash.PetrolCan)
             //  goto label_102;
-            Function.Call(Hash.REQUEST_ANIM_DICT, (InputArgument)"anim@heists@narcotics@trash");
-            while (!Function.Call<bool>(Hash.HAS_ANIM_DICT_LOADED, (InputArgument)"anim@heists@narcotics@trash"))
-                Script.Wait(50);
+            //Function.Call(Hash.REQUEST_ANIM_DICT, (InputArgument)"anim@heists@narcotics@trash");
+            //while (!Function.Call<bool>(Hash.HAS_ANIM_DICT_LOADED, (InputArgument)"anim@heists@narcotics@trash"))
+            //    Script.Wait(50);
             WeaponProperties weaponProperties = GetWeaponProperties(current);
-            Function.Call(Hash.TASK_PLAY_ANIM, (InputArgument)character.Handle, (InputArgument)"anim@heists@narcotics@trash", (InputArgument)"drop_side", (InputArgument)4f, (InputArgument)(-4f), (InputArgument)2000, (InputArgument)(Enum)AnimationFlags.UpperBodyOnly, (InputArgument)8, (InputArgument)0.2f, (InputArgument)false, (InputArgument)false, (InputArgument)false);
+            //Function.Call(Hash.TASK_PLAY_ANIM, (InputArgument)character.Handle, (InputArgument)"anim@heists@narcotics@trash", (InputArgument)"drop_side", (InputArgument)4f, (InputArgument)(-4f), (InputArgument)2000, (InputArgument)(Enum)AnimationFlags.UpperBodyOnly, (InputArgument)8, (InputArgument)0.2f, (InputArgument)false, (InputArgument)false, (InputArgument)false);
             // Script.Wait(0);
             Entity entity = Function.Call<Entity>(Hash.GET_CURRENT_PED_WEAPON_ENTITY_INDEX, (InputArgument)(Entity)character, (InputArgument)(int)current.Hash);
             if (entity != (Entity)null && entity.Exists())
@@ -1389,11 +1522,11 @@ namespace GTAExpansion
                 return;
             // if (current.Hash == WeaponHash.PetrolCan)
             //  goto label_102;
-            Function.Call(Hash.REQUEST_ANIM_DICT, (InputArgument)"anim@heists@narcotics@trash");
-            while (!Function.Call<bool>(Hash.HAS_ANIM_DICT_LOADED, (InputArgument)"anim@heists@narcotics@trash"))
-                Script.Wait(50);
+           // Function.Call(Hash.REQUEST_ANIM_DICT, (InputArgument)"anim@heists@narcotics@trash");
+            //while (!Function.Call<bool>(Hash.HAS_ANIM_DICT_LOADED, (InputArgument)"anim@heists@narcotics@trash"))
+       //         Script.Wait(50);
             WeaponProperties weaponProperties = GetWeaponProperties(current);
-            Function.Call(Hash.TASK_PLAY_ANIM, (InputArgument)character.Handle, (InputArgument)"anim@heists@narcotics@trash", (InputArgument)"drop_side", (InputArgument)4f, (InputArgument)(-4f), (InputArgument)2000, (InputArgument)(Enum)AnimationFlags.UpperBodyOnly, (InputArgument)8, (InputArgument)0.2f, (InputArgument)false, (InputArgument)false, (InputArgument)false);
+        //    Function.Call(Hash.TASK_PLAY_ANIM, (InputArgument)character.Handle, (InputArgument)"anim@heists@narcotics@trash", (InputArgument)"drop_side", (InputArgument)4f, (InputArgument)(-4f), (InputArgument)2000, (InputArgument)(Enum)AnimationFlags.UpperBodyOnly, (InputArgument)8, (InputArgument)0.2f, (InputArgument)false, (InputArgument)false, (InputArgument)false);
             // Script.Wait(0);
             Entity entity = Function.Call<Entity>(Hash.GET_CURRENT_PED_WEAPON_ENTITY_INDEX, (InputArgument)(Entity)character, (InputArgument)(int)current.Hash);
             if (entity != (Entity)null && entity.Exists())
@@ -1574,6 +1707,20 @@ namespace GTAExpansion
             Player.Weapons.Select(properties.Hash);
         }
 
+        private void GiveWeaponToPlayer2(WeaponHash weapon)
+        {
+            Ped Player = Game.Player.Character;
+           // RequestWeaponAsset(properties.Hash);
+            Function.Call(Hash.GIVE_WEAPON_TO_PED, (InputArgument)Player.Handle, (InputArgument)weapon, (InputArgument)11, (InputArgument)false, (InputArgument)false);
+           // Function.Call(Hash.SET_PED_WEAPON_TINT_INDEX, (InputArgument)Player.Handle, (InputArgument)(int)properties.Hash, (InputArgument)properties.TintIndex);
+        //    foreach (WeaponComponentHash component in)
+         //       Function.Call(Hash.GIVE_WEAPON_COMPONENT_TO_PED, (InputArgument)Player.Handle, (InputArgument)(int)properties.Hash, (InputArgument)(int)component);
+       //     if (properties.Finish != 0)
+       //         Function.Call(Hash.GIVE_WEAPON_COMPONENT_TO_PED, (InputArgument)Player.Handle, (InputArgument)(int)properties.Hash, (InputArgument)properties.Finish);
+     //       Function.Call(Hash.SET_PED_AMMO, (InputArgument)Player.Handle, (InputArgument)(int)properties.Hash, (InputArgument)properties.Ammo);
+            Player.Weapons.Select(weapon);
+        }
+
         private Entity GetClosestDroppedWeapon(Vector3 playerPos, float maxDist)
         {
             Entity closestDroppedWeapon = (Entity)null;
@@ -1592,6 +1739,45 @@ namespace GTAExpansion
             }
             return closestDroppedWeapon;
         }
+
+        private Prop GetClosestWeaponPickup2(Vector3 playerPos, float maxDist)
+        {
+            Prop pickup = World.GetClosestPickupObject(playerPos, maxDist);
+
+            if (pickup == null || !pickup.Exists())
+                return null;
+
+            // Check if it's a weapon pickup
+            bool isWeapon = Function.Call<bool>(Hash.IS_PICKUP_WEAPON_OBJECT_VALID, pickup.Handle);
+            
+            return isWeapon ? pickup : null;
+        }
+        /*
+        private Prop GetClosestWeaponPickup(Vector3 playerPos, float maxDist)
+        {
+            Prop closest = null;
+            float closestDist = maxDist;
+
+            foreach (Prop p in World.GetClosestPickupObject())
+            {
+                if (!p.Exists())
+                    continue;
+
+                // Filter only weapon pickups
+                if (!Function.Call<bool>(Hash.IS_PICKUP_WEAPON_OBJECT_VALID, p.Handle))
+                    continue;
+
+                float dist = playerPos.DistanceTo(p.Position);
+                if (dist < closestDist)
+                {
+                    closest = p;
+                    closestDist = dist;
+                }
+            }
+
+            return closest;
+        }
+        */
         private static WeaponProperties GetWeaponProperties(Weapon weapon)
         {
             Ped Player = Game.Player.Character;
@@ -1614,6 +1800,7 @@ namespace GTAExpansion
             }
             return weaponProperties;
         }
+       
 
         private static void RequestWeaponAsset(WeaponHash hash)
         {

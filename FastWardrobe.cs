@@ -12,6 +12,7 @@ using System.Xml.Linq;
 
 namespace GTAExpansion
 {
+    
     public static class FastWardrobe
     {
         public static bool mask_module_active = ScriptSettings.Load("scripts\\Expansion\\Expansion.ini").GetValue<bool>("OUTFIT_COMPONENTS_SETTINGS", "OUTFIT_COMPONENTS_MODULE_ACTIVE", true);
@@ -40,6 +41,8 @@ namespace GTAExpansion
         public static List<object> mainMenu2ListString = new List<object>();
         public static bool inHatMenu = false;
         public static bool headwear_module_active = ScriptSettings.Load("scripts\\Expansion\\Expansion.ini").GetValue<bool>("HEADWEAR_SETTINGS", "HEADWEAR_MODULE_ACTIVE", true);
+
+        private static string hat;
 
         public static void Menu(Ped Player)
         {
@@ -344,7 +347,7 @@ namespace GTAExpansion
             UIMenuColoredItem Headwear4 = new UIMenuColoredItem("Headwear 4", Color.Transparent, Color.GhostWhite);
             UIMenuColoredItem Headwear5 = new UIMenuColoredItem("Headwear 5", Color.Transparent, Color.GhostWhite);
             UIMenuColoredItem Headwear6 = new UIMenuColoredItem("Headwear 6", Color.Transparent, Color.GhostWhite);
-            UIMenuColoredItem Headwear7 = new UIMenuColoredItem("Headwear 6", Color.Transparent, Color.GhostWhite);
+            UIMenuColoredItem Headwear7 = new UIMenuColoredItem("Headwear 7", Color.Transparent, Color.GhostWhite);
 
 
 
@@ -362,7 +365,7 @@ namespace GTAExpansion
             RemoveHeadwear.TextColor = FastWardrobe.btnTextColor1;
             RemoveHeadwear.HighlightedTextColor = FastWardrobe.btnTextColor2;
 
-            
+
 
             /*
             if (!FastWardrobe.mainMenu2ListString.Contains((object)uiMenu1))
@@ -387,7 +390,7 @@ namespace GTAExpansion
                 //FastWardrobe.mainMenu2ListString.Add((object)uiMenu1);
 
 
-
+                /*
                 if (!uiMenu2.MenuItems.Contains((UIMenuItem)Headwear1))
                     uiMenu2.AddItem((UIMenuItem)Headwear1);
                 if (!uiMenu2.MenuItems.Contains((UIMenuItem)Headwear2))
@@ -402,10 +405,42 @@ namespace GTAExpansion
                     uiMenu2.AddItem((UIMenuItem)Headwear6);
                 if (!uiMenu2.MenuItems.Contains((UIMenuItem)Headwear7))
                     uiMenu2.AddItem((UIMenuItem)Headwear7);
+                */
+                
+                
+
+                UIMenuCheckboxItem menuCheckboxItem = new UIMenuCheckboxItem(Headwear1.Text, false);
+                if (!uiMenu2.MenuItems.Contains((UIMenuItem)menuCheckboxItem))
+                    uiMenu2.AddItem((UIMenuItem)menuCheckboxItem);
+                UIMenuCheckboxItem menuCheckboxItem2 = new UIMenuCheckboxItem(Headwear2.Text, false);
+                if (!uiMenu2.MenuItems.Contains((UIMenuItem)menuCheckboxItem2))
+                    uiMenu2.AddItem((UIMenuItem)menuCheckboxItem2);
+                UIMenuCheckboxItem menuCheckboxItem3 = new UIMenuCheckboxItem(Headwear3.Text, false);
+                if (!uiMenu2.MenuItems.Contains((UIMenuItem)menuCheckboxItem3))
+                    uiMenu2.AddItem((UIMenuItem)menuCheckboxItem3);
+                UIMenuCheckboxItem menuCheckboxItem4 = new UIMenuCheckboxItem(Headwear4.Text, false);
+                if (!uiMenu2.MenuItems.Contains((UIMenuItem)menuCheckboxItem4))
+                    uiMenu2.AddItem((UIMenuItem)menuCheckboxItem4);
+                UIMenuCheckboxItem menuCheckboxItem5 = new UIMenuCheckboxItem(Headwear5.Text, false);
+                if (!uiMenu2.MenuItems.Contains((UIMenuItem)menuCheckboxItem5))
+                    uiMenu2.AddItem((UIMenuItem)menuCheckboxItem5);
+                UIMenuCheckboxItem menuCheckboxItem6 = new UIMenuCheckboxItem(Headwear6.Text, false);
+                if (!uiMenu2.MenuItems.Contains((UIMenuItem)menuCheckboxItem6))
+                    uiMenu2.AddItem((UIMenuItem)menuCheckboxItem6);
+                UIMenuCheckboxItem menuCheckboxItem7 = new UIMenuCheckboxItem(Headwear7.Text, false);
+                if (!uiMenu2.MenuItems.Contains((UIMenuItem)menuCheckboxItem7))
+                    uiMenu2.AddItem((UIMenuItem)menuCheckboxItem7);
+
                 if (!uiMenu2.MenuItems.Contains((UIMenuItem)SelectHeadwear))
                     uiMenu2.AddItem((UIMenuItem)SelectHeadwear);
+
+                
+
+                /*
                 uiMenu2.OnItemSelect += (ItemSelectEvent)((sender, item, index) =>
                 {
+
+
                     Model model;
 
 
@@ -436,7 +471,7 @@ namespace GTAExpansion
                             model = player.Model;
                             if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
                             {
-                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 1, animDic, animName, 2000);
+                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 2, animDic, animName, 2000);
 
                             }
                             else
@@ -472,7 +507,7 @@ namespace GTAExpansion
                             model = player.Model;
                             if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
                             {
-                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 1, animDic, animName, 2000);
+                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 2, animDic, animName, 2000);
 
                             }
                             else
@@ -507,7 +542,7 @@ namespace GTAExpansion
                             model = player.Model;
                             if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
                             {
-                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 1, animDic, animName, 2000);
+                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 2, animDic, animName, 2000);
 
                             }
                             else
@@ -542,7 +577,7 @@ namespace GTAExpansion
                             model = player.Model;
                             if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
                             {
-                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 1, animDic, animName, 2000);
+                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 2, animDic, animName, 2000);
 
                             }
                             else
@@ -577,7 +612,7 @@ namespace GTAExpansion
                             model = player.Model;
                             if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
                             {
-                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 1, animDic, animName, 2000);
+                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 2, animDic, animName, 2000);
 
                             }
                             else
@@ -612,7 +647,7 @@ namespace GTAExpansion
                             model = player.Model;
                             if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
                             {
-                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 1, animDic, animName, 2000);
+                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 2, animDic, animName, 2000);
 
                             }
                             else
@@ -647,7 +682,7 @@ namespace GTAExpansion
                             model = player.Model;
                             if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
                             {
-                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 1, animDic, animName, 2000);
+                                FastWardrobe.PropsControlFunc(player, "MPS HAT", 2, animDic, animName, 2000);
 
                             }
                             else
@@ -662,56 +697,273 @@ namespace GTAExpansion
 
                     if (item != SelectHeadwear)
                         return;
-                    
-                     
+
+
                     FastWardrobe.modMenuPool2.CloseAllMenus();
                     FastWardrobe.inHatMenu = false;
-                    
+
                 }
                 );
-                }
-            
-            if (!FastWardrobe.mainMenu2.MenuItems.Contains((UIMenuItem)RemoveHeadwear))
+                */
+                uiMenu2.OnItemSelect += (ItemSelectEvent)((sender, item, index) =>
+                {
+
+
+                    if (item != SelectHeadwear)
+                        return;
+
+                    
+                    Model model;
+                    {
+
+                        if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                        {
+
+
+                            Common.inMainMenu = false;
+                            player.Task.ClearAll();
+                            Function.Call(Hash.SET_CURRENT_PED_WEAPON, (InputArgument)(Entity)player, (InputArgument)2725352035U, (InputArgument)true);
+                            Script.Wait(100);
+                            HTools.Main.soundFX(player, "noise.wav", Common.assetFolder, 10f);
+                            string animDic = "anim@mp_player_intupperface_palm";
+                            string animName = "exit";
+                            model = player.Model;
+                            if (model.Hash == HTools.Main.GetHashKey("PLAYER_ZERO"))
+                                FastWardrobe.PropsControlFunc(player, hat, 2, animDic, animName, 2000);
+                            model = player.Model;
+                            if (model.Hash == HTools.Main.GetHashKey("PLAYER_ONE"))
+                                FastWardrobe.PropsControlFunc(player, hat, 2, animDic, animName, 2000);
+                            model = player.Model;
+                            if (model.Hash == HTools.Main.GetHashKey("PLAYER_TWO"))
+                                FastWardrobe.PropsControlFunc(player, hat, 2, animDic, animName, 2000);
+                            model = player.Model;
+                            if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
+                            {
+                                FastWardrobe.PropsControlFunc(player, hat, 2, animDic, animName, 2000);
+
+                            }
+                            else
+                                model = player.Model;
+
+                        }
+
+                    }
+
+
+                    FastWardrobe.modMenuPool2.CloseAllMenus();
+                    FastWardrobe.inHatMenu = false;
+                });
+
+                uiMenu2.OnCheckboxChange += (CheckboxChangeEvent)((sender, item, index) =>
+                {
+
+                    Model model;
+                    if (item.Checked)
+                    {
+                        if (item == menuCheckboxItem)
+                        {
+                            if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                            {
+
+
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ZERO"))
+                                    hat = "MICHAELES HAT";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ONE"))
+                                    hat = "FRANKLINS HAT";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_TWO"))
+                                    hat = "TREVORS HAT";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
+                                {
+                                    hat = "MPS HAT";
+                                }
+                                else
+                                    model = player.Model;
+
+                            }
+
+                        }
+                        else
+                        if (item == menuCheckboxItem2)
+                        {
+                            if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                            {
+
+
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ZERO"))
+                                    hat = "MICHAELES HAT 2";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ONE"))
+                                    hat = "FRANKLINS HAT 2";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_TWO"))
+                                    hat = "TREVORS HAT 2";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
+                                {
+                                    hat = "MPS HAT 2";
+                                }
+                                else
+                                    model = player.Model;
+
+                            }
+                        }
+                        else
+                        if (item == menuCheckboxItem3)
+                        {
+                            if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                            {
+
+
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ZERO"))
+                                    hat = "MICHAELES HAT 3";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ONE"))
+                                    hat = "FRANKLINS HAT 3";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_TWO"))
+                                    hat = "TREVORS HAT 3";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
+                                {
+                                    hat = "MPS HAT 3";
+                                }
+                                else
+                                    model = player.Model;
+
+                            }
+                        }
+                        else
+                        if (item == menuCheckboxItem4)
+                        {
+                            if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                            {
+
+
+                         
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ZERO"))
+                                    hat = "MICHAELES HAT 4";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ONE"))
+                                    hat = "FRANKLINS HAT 4";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_TWO"))
+                                    hat = "TREVORS HAT 4";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
+                                {
+                                    hat = "MPS HAT 4";
+                                }
+                                else
+                                    model = player.Model;
+
+                            }
+                        }
+                        else
+                        if (item == menuCheckboxItem5)
+                        {
+                            if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                            {
+
+
+                                
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ZERO"))
+                                    hat = "MICHAELES HAT 5";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ONE"))
+                                    hat = "FRANKLINS HAT 5";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_TWO"))
+                                    hat = "TREVORS HAT 5";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
+                                {
+                                    hat = "MPS HAT 5";
+                                }
+                                else
+                                    model = player.Model;
+
+                            }
+                        }
+                        else
+                        if (item == menuCheckboxItem6)
+                        {
+                            if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                            {
+
+                                
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ZERO"))
+                                    hat = "MICHAELES HAT 6";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ONE"))
+                                    hat = "FRANKLINS HAT 6";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_TWO"))
+                                    hat = "TREVORS HAT 6";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
+                                {
+                                    hat = "MPS HAT 6";
+                                }
+                                else
+                                    model = player.Model;
+
+                            }
+                        }
+                        else
+                        if (item == menuCheckboxItem7)
+                        {
+                            if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
+                            {
+
+
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ZERO"))
+                                    hat = "MICHAELES HAT 7";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_ONE"))
+                                    hat = "FRANKLINS HAT 7";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("PLAYER_TWO"))
+                                    hat = "TREVORS HAT 7";
+                                model = player.Model;
+                                if (model.Hash == HTools.Main.GetHashKey("mp_m_freemode_01"))
+                                {
+                                    hat = "MPS HAT 7";
+                                }
+                                else
+                                    model = player.Model;
+
+                            }
+                        }
+
+
+
+                    }
+                    else
+                    {
+                        
+                    }
+                });
+
+
+            }
+
+                if (!FastWardrobe.mainMenu2.MenuItems.Contains((UIMenuItem)RemoveHeadwear))
                 FastWardrobe.mainMenu2.AddItem((UIMenuItem)RemoveHeadwear);
             if (!FastWardrobe.mainMenu2.MenuItems.Contains((UIMenuItem)CloseMenu))
                 FastWardrobe.mainMenu2.AddItem((UIMenuItem)CloseMenu);
             FastWardrobe.mainMenu2.OnItemSelect += (ItemSelectEvent)((sender, item, index) =>
             {
                 Model model;
-                /*
-                if (item == RemoveArmor)
-                {
-                    if (!ped.IsSittingInVehicle() || ped.IsSittingInVehicle() && !ped.CurrentVehicle.IsBicycle && !ped.CurrentVehicle.IsBike && !ped.CurrentVehicle.IsQuadBike)
-                    {
-                        //armorlevel = player.Armor;
-                        FastWardrobe.inMenu = false;
-                        player.Task.ClearAll();
-
-
-
-                        Vest.mainMenu.RefreshIndex();
-                        Vest.modMenuPool.CloseAllMenus();
-                        //Vest.bagRemove(Vest.bagModelReturn(ped), ped);
-                    }
-                    //else
-                    //  Main.Notify("~r~You cant stash your bag here", "IBAG", (int)byte.MaxValue, 0, 0, NotificationIcon.Ammunation);
-                }
-                */
-
-                //edited 12/15/2026
-                //FastWardrobe.inHatMenu = false;
-
-
-                //player.Task.ClearAll();
-
-                //edited 12/15/2026
-                //FastWardrobe.modMenuPool2.CloseAllMenus();
-
-
-                //Vest.bagRemove(Vest.bagModelReturn(ped), ped);
-
-                //else
-                //  Main.Notify("~r~You cant stash your bag here", "IBAG", (int)byte.MaxValue, 0, 0, NotificationIcon.Ammunation);
 
                 if (item == RemoveHeadwear)
                 {
@@ -751,30 +1003,11 @@ namespace GTAExpansion
                     FastWardrobe.modMenuPool2.CloseAllMenus();
                 }
 
-                //   FastWardrobe.gloveCount--;
-                //   FastWardrobe.SaveGloves(player, "Gloves", FastWardrobe.gloveCount);
-                //   FastWardrobe.mainMenu.RefreshIndex();
-                //   FastWardrobe.inMenu = false;
-                //   FastWardrobe.modMenuPool.CloseAllMenus();
 
-
-                /*  if (item == LoadOutfit && (Entity)Vest.bagModelReturn(ped) != (Entity)null)
-                    {
-                        Vest.modMenuPool.CloseAllMenus();
-                        Vest.inMenu = false;
-                        Vest.LoadOutfitFunc(ped);
-                    }
-                    if (item == ChangeBagPosition && (Entity)Vest.bagModelReturn(ped) != (Entity)null)
-                    {
-
-                        Vest.modMenuPool.CloseAllMenus();
-                        Vest.inMenu = false;
-                    }*/
-                if (item != CloseMenu) //|| !((Entity)Vest.bagModelReturn(ped) != (Entity)null))
+                if (item != CloseMenu) 
                     return;
                 FastWardrobe.mainMenu2ListString.Clear();
                 FastWardrobe.inHatMenu = false;
-                //Vest.weaponInventoryAnim(Vest.bagModelReturn(player), player);
             });
         }
 
